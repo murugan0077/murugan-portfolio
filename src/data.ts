@@ -109,7 +109,6 @@ export const certifications: CertificateEntry[] = [
     year: '2025',
     title: 'Anthropic AI Fluency Certification',
     score: 'Perfect 10/10 ✦',
-    link: '#',
     accent: 'purple',
   },
   {
@@ -118,7 +117,6 @@ export const certifications: CertificateEntry[] = [
     issuer: 'Google',
     year: '2024',
     title: 'Google Digital Marketing & E-commerce',
-    link: '#',
     accent: 'amber',
   },
   {
@@ -127,7 +125,6 @@ export const certifications: CertificateEntry[] = [
     issuer: 'Ayya Nadar Janaki Ammal College',
     year: '2022',
     title: 'B.Sc Computer Science — 75%',
-    link: '#',
     accent: 'green',
   },
   {
@@ -136,7 +133,6 @@ export const certifications: CertificateEntry[] = [
     issuer: 'Inter-college Competition',
     year: '2021',
     title: '2nd Place — Debugging Competition',
-    link: '#',
     accent: 'amber',
   },
 ];

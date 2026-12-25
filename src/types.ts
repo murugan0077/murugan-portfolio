@@ -37,7 +37,7 @@ export interface CertificateEntry {
   issuer: string;
   year: string;
   title: string;
-  link: string;
+  link?: string;
   score?: string;
   accent: 'purple' | 'amber' | 'green';
 }

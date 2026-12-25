@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mail, Phone, Github, Linkedin, Instagram, ArrowUpRight, ArrowUp, Loader2, CheckCircle2 } from 'lucide-react';
+import { submitInquiry } from '../contact';
 import { personalInfo } from '../data';
 
 export default function Contact() {
@@ -19,6 +20,12 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showToast, setShowToast] = useState(false);
 
+  const [error, setError] = useState('');
+  const draft = new URLSearchParams({
+    subject: formData.subject || 'Portfolio inquiry',
+    body: `${formData.message}\n\n${formData.name}\n${formData.email}`,
+  }).toString().replaceAll('+', '%20');
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
@@ -26,23 +33,27 @@ export default function Contact() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-
+    if (isSubmitting) return;
+    setError('');
+    setShowToast(false);
     setIsSubmitting(true);
-
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setShowToast(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-
-      // Dismiss toast in 4 seconds
-      setTimeout(() => {
-        setShowToast(false);
-      }, 4000);
-    }, 1200);
+    const result = await submitInquiry(formData, import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+    setIsSubmitting(false);
+    if (result !== 'accepted') {
+      const errors = {
+        invalid: 'Check your name, email address and message.',
+        limited: 'Please wait a few minutes before trying again.',
+        unconfigured: 'Direct sending is unavailable. Open your draft below to send it by email.',
+        failed: 'We couldn’t confirm delivery. Your message is still here.',
+      };
+      setError(errors[result]);
+      return;
+    }
+    setShowToast(true);
+    setFormData({ name: '', email: '', subject: '', message: '' });
+    setTimeout(() => setShowToast(false), 4000);
   };
 
   const handleBack = () => {
@@ -193,6 +204,7 @@ export default function Contact() {
                 type="text"
                 id="name"
                 name="name"
+                maxLength={100}
                 value={formData.name}
                 onChange={handleChange}
                 required
@@ -211,6 +223,7 @@ export default function Contact() {
                 type="email"
                 id="email"
                 name="email"
+                maxLength={254}
                 value={formData.email}
                 onChange={handleChange}
                 required
@@ -229,6 +242,7 @@ export default function Contact() {
                 type="text"
                 id="subject"
                 name="subject"
+                maxLength={150}
                 value={formData.subject}
                 onChange={handleChange}
                 disabled={isSubmitting}
@@ -245,6 +259,7 @@ export default function Contact() {
               <textarea
                 id="message"
                 name="message"
+                maxLength={4000}
                 value={formData.message}
                 onChange={handleChange}
                 required
@@ -254,6 +269,12 @@ export default function Contact() {
                 placeholder="WRITE YOUR ENQUIRY HERE..."
               />
             </div>
+
+            {/* {error && <p role="alert" className="text-sm text-amber-300">{error}</p>}
+            <a className="block text-sm text-emerald-400 underline underline-offset-4"
+              href={`mailto:${personalInfo.email}?${draft}`}>
+              Open this draft in your email app
+            </a> */}
 
             {/* Bottom Actions Row */}
             <div className="pt-6 flex flex-wrap items-center justify-between gap-6 border-t border-zinc-900 select-none">
@@ -329,10 +350,10 @@ export default function Contact() {
               </div>
             </div>
             <p className="font-sans text-[10px] text-zinc-500 font-semibold mt-1">
-              © 2026 • HANDCRAFTED WITH 💜 IN INDIA
+              © 2026 • Made with ❤️ by Murugan S
             </p>
             <p className="font-mono text-[8px] text-zinc-600 tracking-wider uppercase">
-              Engineered for Performance & Scalability
+              I Love You 3000
             </p>
           </div>
 
@@ -395,6 +416,7 @@ export default function Contact() {
       <AnimatePresence>
         {showToast && (
           <motion.div
+            role="status"
             initial={{ opacity: 0, y: 50, x: 50 }}
             animate={{ opacity: 1, y: 0, x: 0 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -404,8 +426,8 @@ export default function Contact() {
               <CheckCircle2 size={18} />
             </div>
             <div className="flex-1 text-xs">
-              <p className="font-mono font-bold text-white uppercase tracking-wider">MESSAGE SENT!</p>
-              <p className="font-sans text-zinc-400 mt-0.5">Thank you. Your inquiry has been transmitted successfully.</p>
+              <p className="font-mono font-bold text-white uppercase tracking-wider">MESSAGE ACCEPTED</p>
+              <p className="font-sans text-zinc-400 mt-0.5">Thank you. Your message is queued for delivery.</p>
             </div>
           </motion.div>
         )}

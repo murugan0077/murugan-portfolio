@@ -3,97 +3,32 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Github, Linkedin, Instagram, MessageSquare, Terminal, ArrowRight } from 'lucide-react';
 import { personalInfo } from '../data';
+import Galaxy from './Galaxy';
+import ChatPilot from './ChatPilot';
 import TerminalPopup from './TerminalPopup';
 import AIBotPopup from './AIBotPopup';
 
 export default function Hero() {
-  const [dots, setDots] = useState<{ x: number; y: number; size: number; delay: number }[]>([]);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [isAIBotOpen, setIsAIBotOpen] = useState(false);
-
-  useEffect(() => {
-    // Generate random background stars/dots once on mount to avoid hydration mismatch
-    const generatedDots = Array.from({ length: 45 }).map(() => ({
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 2 + 1,
-      delay: Math.random() * 5,
-    }));
-    setDots(generatedDots);
-  }, []);
-
-  const handleContactScroll = () => {
-    const element = document.querySelector('#contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleDisciplinesScroll = () => {
-    const element = document.querySelector('#disciplines');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <section
       id="home"
       className="relative min-h-screen bg-[#030303] flex flex-col justify-center items-center overflow-hidden py-24 select-none"
     >
-      {/* Background Star Dots (Twinkling) */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        {dots.map((dot, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full bg-white"
-            style={{
-              left: `${dot.x}%`,
-              top: `${dot.y}%`,
-              width: `${dot.size}px`,
-              height: `${dot.size}px`,
-            }}
-            animate={{
-              opacity: [0.15, 0.75, 0.15],
-            }}
-            transition={{
-              duration: 3 + dot.delay,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: dot.delay,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Background Diagonal Shooting Star Lines */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Top line */}
-        <div
-          className="absolute top-[18%] left-[30%] w-[160px] h-[1px] rotate-[35deg]"
-          style={{
-            background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0) 100%)',
-          }}
-        />
-        {/* Bottom line */}
-        <div
-          className="absolute bottom-[28%] right-[22%] w-[220px] h-[1px] rotate-[35deg]"
-          style={{
-            background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0) 100%)',
-          }}
-        />
-      </div>
+      <Galaxy />
 
       {/* Core Typography Layout Container */}
-      <div className="max-w-6xl w-full px-6 md:px-12 flex flex-col items-center justify-center relative z-10 text-center">
+      <div className="max-w-6xl w-full lg:w-[92%] px-6 md:px-12 flex flex-col items-center justify-center relative z-10 text-center">
 
         {/* Left Subtext (Desktop: Absolute on the left, Mobile: Centered at the top) */}
-        <div className="lg:absolute lg:left-6 xl:left-12 lg:top-[12%] lg:text-left max-w-xs mb-8 lg:mb-0 select-none">
-          <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.2em] leading-relaxed text-zinc-500 font-semibold uppercase">
+        <div className="lg:absolute lg:left-0 lg:top-[45%] lg:-translate-y-1/2 lg:w-[13vw] xl:w-[12vw] lg:text-left max-w-xs mb-8 lg:mb-0 select-none">
+          <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.2em] leading-relaxed text-zinc-300 drop-shadow-md font-semibold uppercase">
             MURUGAN S •
             <br />
             DEVELOPING MODERN,
@@ -114,14 +49,14 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="flex items-center gap-3 sm:gap-5 md:gap-7"
           >
-            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-9xl text-white tracking-tighter leading-none select-none">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-white tracking-tighter leading-none select-none">
               AI & WEB
             </h1>
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-600 hover:text-white transition-all duration-300 transform hover:scale-110 hover:-rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
+              className="text-zinc-400 hover:text-white transition-all duration-300 transform hover:scale-110 hover:-rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
               aria-label="GitHub profile"
             >
               <Github className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 stroke-[1]" />
@@ -139,12 +74,12 @@ export default function Hero() {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-600 hover:text-white transition-all duration-300 transform hover:scale-110 hover:rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
+              className="text-zinc-400 hover:text-white transition-all duration-300 transform hover:scale-110 hover:rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
               aria-label="LinkedIn profile"
             >
               <Linkedin className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 stroke-[1]" />
             </a>
-            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-9xl text-white tracking-tighter leading-none select-none">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-white tracking-tighter leading-none select-none">
               SOFTWARE
             </h1>
           </motion.div>
@@ -156,14 +91,14 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="flex items-center gap-3 sm:gap-5 md:gap-7"
           >
-            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-9xl text-white tracking-tighter leading-none select-none">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-white tracking-tighter leading-none select-none">
               DEVELOPER
             </h1>
             <a
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-600 hover:text-white transition-all duration-300 transform hover:scale-110 hover:-rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
+              className="text-zinc-400 hover:text-white transition-all duration-300 transform hover:scale-110 hover:-rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
               aria-label="Instagram profile"
             >
               <Instagram className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 stroke-[1]" />
@@ -173,8 +108,8 @@ export default function Hero() {
         </div>
 
         {/* Right Subtext (Desktop: Absolute on the right, Mobile: Centered at the bottom) */}
-        <div className="lg:absolute lg:right-6 xl:right-12 lg:bottom-[12%] lg:text-right max-w-xs mt-8 lg:mt-0 select-none">
-          <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] leading-relaxed text-zinc-500 font-semibold uppercase">
+        <div className="lg:absolute lg:right-6 lg:bottom-[3%] lg:w-[16vw] lg:text-right max-w-xs mt-8 lg:mt-0 select-none">
+          <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] leading-relaxed text-zinc-300 drop-shadow-md font-semibold uppercase">
             CRAFTING ULTRA-FAST REACT
             <br />
             APPLICATIONS
@@ -194,11 +129,11 @@ export default function Hero() {
         >
           <a
             href="/resume.pdf"
-            target="_blank"
+            download="Murugan-S-Resume.pdf"
             rel="noopener noreferrer"
             className="group px-7 py-3 bg-[#0a0a0c] border border-orange-500/35 rounded-full text-xs font-mono tracking-widest text-zinc-200 hover:text-white hover:border-orange-500/80 transition-all duration-300 flex items-center gap-2 hover:shadow-[0_0_25px_rgba(249,115,22,0.3)]"
           >
-            <span>VIEW RESUME</span>
+            <span>DOWNLOAD RESUME</span>
             <ArrowRight size={13} className="transition-transform group-hover:translate-x-1 duration-200" />
           </a>
         </motion.div>
@@ -232,25 +167,18 @@ export default function Hero() {
         </button>
       </div>
 
-      <div className="absolute bottom-8 right-6 md:right-12 z-20">
+      <div className="pilot-space">
         <button
           onClick={() => setIsAIBotOpen(true)}
-          className="w-11 h-11 rounded-full border border-white/5 hover:border-white/20 bg-[#0a0a0c]/80 backdrop-blur-md flex items-center justify-center text-zinc-400 hover:text-white transition-all duration-300 hover:shadow-lg cursor-pointer"
+          className="pilot-launcher w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
           title="Chat with AI Assistant"
+          aria-label="Chat with AI Assistant"
         >
-          <MessageSquare size={16} />
+          <ChatPilot />
+          <MessageSquare size={18} />
         </button>
       </div>
 
-      {/* Bottom Red Planetary Horizon Glow Arc */}
-      <div
-        className="absolute bottom-0 left-1/2 w-[160%] h-[120px] rounded-[100%] border-t border-red-500/25 pointer-events-none z-10"
-        style={{
-          background: 'radial-gradient(ellipse at 50% 100%, rgba(239, 68, 68, 0.28) 0%, rgba(249, 115, 22, 0.04) 55%, transparent 85%)',
-          transform: 'translate(-50%, 55px)',
-        }}
-      />
-      
       {/* Sandbox Terminal Popup */}
       <TerminalPopup isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
       {/* AI Bot Popup */}

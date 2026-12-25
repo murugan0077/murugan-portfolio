@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Award, ExternalLink } from 'lucide-react';
-import { certifications } from '../data';
+import { certifications, personalInfo } from '../data';
 
 export default function Certifications() {
   const getAccentStyles = (accent: string) => {
@@ -97,7 +97,7 @@ export default function Certifications() {
               >
                 {/* Image Placeholder */}
                 <div className={`relative w-full h-[160px] xl:h-[180px] rounded-[14px] bg-gradient-to-br ${styles.gradientBg} overflow-hidden border border-white/5 flex items-center justify-center`}>
-                  <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay"></div>
+                  <div className="absolute inset-0 bg-[radial-gradient(white_0.7px,transparent_0.7px)] bg-size-[5px_5px] opacity-10 mix-blend-overlay"></div>
                   <Award size={48} className={`${styles.textColor} opacity-20`} />
                   <div className="absolute bottom-2 right-2 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-mono text-white/90 font-bold">
                     {cert.year}
@@ -116,11 +116,11 @@ export default function Certifications() {
                   </div>
                   
                   <a
-                    href={cert.link}
-                    onClick={(e) => e.preventDefault()}
+                    href={cert.link || `mailto:${personalInfo.email}?subject=${encodeURIComponent('Request for proof of ' + cert.title)}`}
+                    aria-label={`${cert.link ? 'View credential' : 'Request proof by email'} for ${cert.title}`}
                     className="mt-6 font-mono text-[10px] font-bold text-txt-muted uppercase tracking-widest flex items-center space-x-1 hover:text-txt-primary transition-colors group/link"
                   >
-                    <span>EXPLORE CREDENTIALS</span>
+                    <span>{cert.link ? 'VIEW CREDENTIAL' : 'REQUEST PROOF BY EMAIL'}</span>
                     <span className="text-[#ff5a36] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform duration-200">↗</span>
                   </a>
                 </div>
