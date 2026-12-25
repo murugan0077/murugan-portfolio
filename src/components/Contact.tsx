@@ -33,9 +33,9 @@ export default function Contact() {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || new FormData(e.currentTarget).has('botcheck')) return;
     setError('');
     setShowToast(false);
     setIsSubmitting(true);
@@ -118,7 +118,7 @@ export default function Contact() {
             {/* Profile Avatar Frame */}
             <div className="relative w-28 h-28 mx-auto mt-6 rounded-full border-2 border-emerald-500 p-1.5 shadow-md">
               <img
-                src="/developer_avatar.png" loading="lazy" decoding="async"
+                src="/profile_pic.jpeg" loading="lazy" decoding="async"
                 className="w-full h-full object-cover rounded-full"
                 alt="Murugan S"
               />
@@ -195,6 +195,7 @@ export default function Contact() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-7">
+            <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
             {/* Name */}
             <div className="flex flex-col space-y-1.5">
               <label htmlFor="name" className="font-mono text-[9px] uppercase tracking-[0.25em] text-txt-muted font-bold">

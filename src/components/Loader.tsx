@@ -38,7 +38,7 @@ export default function Loader({ onComplete }: LoaderProps) {
 
   const name = "Murugan S";
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,

@@ -68,10 +68,10 @@ export default function App() {
         <Hero intro={loading} />
         {!loading && (
           <>
-            <Disciplines />
             <Certifications />
-            <Journey />
             <ExperienceEducation />
+            <Journey />
+            <Disciplines />
             <Skills />
             <MarqueeTicker />
             <Projects />
