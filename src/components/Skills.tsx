@@ -62,9 +62,9 @@ export default function Skills() {
           <span className="w-1.5 h-1.5 rounded-full bg-amber-accent" />
           MY ARSENAL
         </span>
-        <h2 className="font-heading font-black text-4xl md:text-6xl text-white tracking-tight mt-4 flex flex-col md:flex-row items-center gap-x-4">
+        <h2 className="font-heading font-black text-4xl md:text-6xl text-txt-primary tracking-tight mt-4 flex flex-col md:flex-row items-center gap-x-4">
           Technologies i
-          <span className="relative inline-block w-[200px] h-[1.2em] overflow-hidden text-center md:text-left text-white align-bottom">
+          <span className="relative inline-block w-[200px] h-[1.2em] overflow-hidden text-center md:text-left text-txt-primary align-bottom">
             <AnimatePresence mode="wait">
               <motion.span
                 key={index}
@@ -72,7 +72,7 @@ export default function Skills() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -50, opacity: 0 }}
                 transition={{ duration: 0.4, ease: 'backOut' }}
-                className="absolute inset-0 block text-center md:text-left text-white"
+                className="absolute inset-0 block text-center md:text-left text-txt-primary"
               >
                 {words[index]}
               </motion.span>
@@ -95,7 +95,7 @@ export default function Skills() {
           {marqueeItems1.map((tech, i) => (
             <div key={`r1-${i}`} className="flex flex-col items-center justify-center gap-3 group min-w-[80px]">
               <div className="h-16 w-16 flex items-center justify-center transition-all duration-300 group-hover:scale-110">
-                <img src={tech.icon} alt={tech.name} className="max-h-12 max-w-12 object-contain drop-shadow-md" />
+                <img loading="lazy" decoding="async" src={tech.icon} alt={tech.name} className="max-h-12 max-w-12 object-contain drop-shadow-md" />
               </div>
               <span className="font-mono text-xs text-txt-dim group-hover:text-txt-primary transition-colors">
                 {tech.name}
@@ -109,7 +109,7 @@ export default function Skills() {
           {marqueeItems2.map((tech, i) => (
             <div key={`r2-${i}`} className="flex flex-col items-center justify-center gap-3 group min-w-[80px]">
               <div className="h-16 w-16 flex items-center justify-center transition-all duration-300 group-hover:scale-110">
-                <img src={tech.icon} alt={tech.name} className="max-h-12 max-w-12 object-contain drop-shadow-md" />
+                <img loading="lazy" decoding="async" src={tech.icon} alt={tech.name} className="max-h-12 max-w-12 object-contain drop-shadow-md" />
               </div>
               <span className="font-mono text-xs text-txt-dim group-hover:text-txt-primary transition-colors">
                 {tech.name}

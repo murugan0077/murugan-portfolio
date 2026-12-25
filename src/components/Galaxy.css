@@ -1,0 +1,90 @@
+.galaxy {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  container-type:size;
+  background:url('../assets/nebula.webp') center / 100% 100% no-repeat;
+}
+.galaxy::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle 54cqw,#02030bc9, #02030b72 55%,transparent);
+}
+.starfield {
+  position:absolute;
+  inset:-64px;
+  background:url('../assets/stars.webp') repeat;
+  animation:star-drift 14s ease-in-out infinite alternate;
+}
+.starfield.distant {
+  background-position: 131px 311px;
+  background-size: 640px;
+  animation-duration:36s;
+  animation-delay:-12s;
+}
+@keyframes star-drift {
+  from {transform:translate(-60px,-14px);opacity:.55}
+  to {transform:translate(60px,14px);opacity:.96}
+}
+.planet {
+  position:absolute;
+  top:var(--y);
+  left:var(--x);
+  translate:-50% -50%;
+  --unit:min(.079365cqw,.135135cqh,1.45px);
+  width:calc(var(--unit) * var(--size));
+  aspect-ratio:1;
+  background-image:url('../assets/planets.webp');
+  background-size:300% 300%;
+  animation:planet-drift 16s ease-in-out alternate infinite;
+}
+.sun::before {
+  content:"";
+  position:absolute;
+  inset:-95%;
+  z-index:-1;
+  background:radial-gradient(circle closest-side,transparent 24%,#ff81158c 27%,#ff54142b 50%,transparent);
+}
+@container (width < 720px) {
+  .planet {
+    left:var(--mx);
+    top:var(--my);
+    --unit:min(.142857cqw,.135135cqh);
+  }
+}
+@keyframes planet-drift {
+  0% {transform:translate(-9%, -5%) rotate(-4deg)}
+  100% {transform:translate(9%, 5%) rotate(4deg)}
+}
+.asteroid {
+  position:absolute;
+  top:-5%;
+  aspect-ratio:1;
+  border-radius:45% 55% 38% 62%;
+  background:#733b22;
+  border:1px solid #ffe1a3;
+  box-shadow:0 0 10px 3px #ff893288;
+  animation:flyby linear infinite both;
+}
+.asteroid::after {
+  content:"";
+  position:absolute;
+  left:90%;
+  top:0;
+  width:1800%;
+  height:100%;
+  background:linear-gradient(90deg,#fff5c5,#ff81358a 22%,transparent);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+@keyframes flyby {
+  0% {transform:rotate(var(--angle));opacity:0}
+  4%,65% {opacity:1}
+  80%,100% {transform:translate(var(--dx),var(--dy)) rotate(var(--angle));opacity:0}
+}
+.galaxy.paused > * {animation-play-state:paused}
+@media(prefers-reduced-motion:reduce) {
+  .galaxy > * {animation:none}
+  .asteroid {display:none}
+}

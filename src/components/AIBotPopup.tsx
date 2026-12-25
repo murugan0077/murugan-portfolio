@@ -79,7 +79,7 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
             <p>🗄️ <strong>Database:</strong> PostgreSQL, MongoDB</p>
             <button
               onClick={() => handleRedirect('skills')}
-              className="mt-2 text-[11px] bg-green-500/10 border border-green-500/20 text-green-400 hover:bg-green-500/20 py-1.5 px-3 rounded-full self-start transition-colors"
+              className="mt-2 text-[11px] bg-green-500/10 border border-green-500/20 text-green-accent hover:bg-green-500/20 py-1.5 px-3 rounded-full self-start transition-colors"
             >
               View Skills Section →
             </button>
@@ -91,7 +91,7 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
             <p>Murugan has built several scalable web platforms with modern UI/UX principles, powered by React.js and TypeScript.</p>
             <button
               onClick={() => handleRedirect('projects')}
-              className="mt-2 text-[11px] bg-blue-500/10 border border-blue-500/20 text-blue-400 hover:bg-blue-500/20 py-1.5 px-3 rounded-full self-start transition-colors"
+              className="mt-2 text-[11px] bg-blue-500/10 border border-blue-500/20 text-link hover:bg-blue-500/20 py-1.5 px-3 rounded-full self-start transition-colors"
             >
               Explore Projects →
             </button>
@@ -101,19 +101,19 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
         botResponse = (
           <div className="flex flex-col gap-2">
             <p>Murugan is currently available for opportunities! You can reach out directly via email or phone, or use the contact form.</p>
-            <div className="mt-1 flex flex-col gap-1 text-[13px] text-zinc-300 bg-black/20 p-2 rounded-lg border border-white/5">
+            <div className="mt-1 flex flex-col gap-1 text-[13px] text-secondary bg-bg-primary p-2 rounded-lg border border-border-soft">
               <span className="flex items-center gap-2">
-                <span className="text-zinc-400">📧</span>
-                <a href="mailto:murugan25oct@gmail.com" className="text-orange-400 hover:underline">murugan25oct@gmail.com</a>
+                <span className="text-secondary">📧</span>
+                <a href="mailto:murugan25oct@gmail.com" className="text-amber-accent hover:underline">murugan25oct@gmail.com</a>
               </span>
               <span className="flex items-center gap-2">
-                <span className="text-zinc-400">📞</span>
-                <a href="tel:+918778987102" className="text-orange-400 hover:underline">+91 8778987102</a>
+                <span className="text-secondary">📞</span>
+                <a href="tel:+918778987102" className="text-amber-accent hover:underline">+91 8778987102</a>
               </span>
             </div>
             <button
               onClick={() => handleRedirect('contact')}
-              className="mt-2 text-[11px] bg-orange-500/10 border border-orange-500/20 text-orange-400 hover:bg-orange-500/20 py-1.5 px-3 rounded-full self-start transition-colors"
+              className="mt-2 text-[11px] bg-orange-500/10 border border-orange-500/20 text-amber-accent hover:bg-orange-500/20 py-1.5 px-3 rounded-full self-start transition-colors"
             >
               Send a Message Form →
             </button>
@@ -134,18 +134,18 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="absolute bottom-24 right-6 md:right-12 w-[calc(100vw-48px)] sm:w-[400px] bg-[#0f0f15] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[550px] max-h-[75vh] font-sans"
+            className="absolute bottom-24 right-6 md:right-12 w-[calc(100vw-48px)] sm:w-[400px] bg-bg-card border border-border-hi rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[550px] max-h-[75vh] font-sans"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-4 bg-white/5 border-b border-white/5">
+            <div className="flex items-center justify-between p-4 bg-border-soft border-b border-border-soft">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-zinc-300">
+                <div className="w-10 h-10 rounded-full bg-border-hi flex items-center justify-center text-secondary">
                   <Bot size={20} />
                 </div>
                 <div>
-                  <h3 className="text-zinc-100 font-semibold text-sm">AI Assistant</h3>
-                  <div className="flex items-center gap-1.5 text-xs text-green-400 font-medium mt-0.5">
+                  <h3 className="text-txt-primary font-semibold text-sm">AI Assistant</h3>
+                  <div className="flex items-center gap-1.5 text-xs text-green-accent font-medium mt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                     Online
                   </div>
@@ -153,7 +153,7 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
               </div>
               <button
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-border-soft hover:bg-border-hi flex items-center justify-center text-secondary hover:text-txt-primary transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -168,12 +168,12 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
                   animate={{ opacity: 1, y: 0 }}
                   className={`flex gap-3 max-w-[85%] ${msg.role === 'user' ? 'ml-auto flex-row-reverse' : ''}`}
                 >
-                  <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${msg.role === 'user' ? 'bg-blue-600' : 'bg-white/10'}`}>
-                    {msg.role === 'user' ? <User size={14} className="text-white" /> : <Sparkles size={14} className="text-zinc-300" />}
+                  <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${msg.role === 'user' ? 'bg-blue-600' : 'bg-border-hi'}`}>
+                    {msg.role === 'user' ? <User size={14} className="text-white" /> : <Sparkles size={14} className="text-secondary" />}
                   </div>
                   <div className={`p-3 rounded-2xl text-sm leading-relaxed ${msg.role === 'user'
                     ? 'bg-blue-600 text-white rounded-tr-sm'
-                    : 'bg-white/5 text-zinc-200 border border-white/5 rounded-tl-sm'
+                    : 'bg-border-soft text-txt-primary border border-border-soft rounded-tl-sm'
                     }`}>
                     {msg.text}
                   </div>
@@ -182,10 +182,10 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
 
               {isTyping && (
                 <div className="flex gap-3 max-w-[85%]">
-                  <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center bg-white/10">
-                    <Sparkles size={14} className="text-zinc-300" />
+                  <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center bg-border-hi">
+                    <Sparkles size={14} className="text-secondary" />
                   </div>
-                  <div className="p-4 rounded-2xl bg-white/5 border border-white/5 rounded-tl-sm flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-border-soft border border-border-soft rounded-tl-sm flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce" style={{ animationDelay: '0ms' }} />
                     <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce" style={{ animationDelay: '150ms' }} />
                     <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce" style={{ animationDelay: '300ms' }} />
@@ -202,7 +202,7 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
                   <button
                     key={suggestion}
                     onClick={() => handleSend(suggestion)}
-                    className="self-start text-left text-xs text-zinc-300 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-2 transition-colors cursor-pointer"
+                    className="self-start text-left text-xs text-secondary bg-border-soft hover:bg-border-hi border border-border-hi rounded-full px-4 py-2 transition-colors cursor-pointer"
                   >
                     {suggestion}
                   </button>
@@ -221,12 +221,12 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder="Message..."
-                  className="w-full bg-white/5 border border-white/10 rounded-full py-3 pl-4 pr-12 text-sm text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-white/20 transition-colors"
+                  className="w-full bg-border-soft border border-border-hi rounded-full py-3 pl-4 pr-12 text-sm text-txt-primary placeholder:text-txt-muted focus:outline-none focus:border-border-hi transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={!inputValue.trim() || isTyping}
-                  className="absolute right-2 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="absolute right-2 w-8 h-8 rounded-full bg-border-soft hover:bg-border-hi flex items-center justify-center text-secondary hover:text-txt-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Send size={14} />
                 </button>

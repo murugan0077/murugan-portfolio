@@ -3,6 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03040c" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/helmet-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/helmet.svg" />
+    <link rel="apple-touch-icon" href="/helmet-180.png" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f5f7fc';
+        }
+      } catch { /* The default theme works without storage. */ }
+    </script>
+    <style>
+      html, body { margin: 0; background: #03040c; color: white; }
+      #root:empty, #home {
+        min-height: 100vh;
+        background-color: #03040c;
+        background-image: radial-gradient(1px 1px at 24px 38px, #c7dbff, transparent),
+          radial-gradient(1.5px 1.5px at 85px 74px, #bfc9ff, transparent),
+          linear-gradient(145deg, #100a16, #050611 40%, #17132b 52%, #03040c 70%);
+        background-size: 83px 101px, 139px 127px, cover;
+      }
+      html[data-theme="light"], html[data-theme="light"] body,
+      html[data-theme="light"] :is(#root:empty, #home) {
+        background: #f5f7fc; color: #172239;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&amp;family=Nunito:wght@400;500;600;700;800;900&amp;family=Space+Mono:wght@400;700&amp;family=Outfit:wght@800;900&amp;family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;display=swap" />
     <title>Murugan S | AI & Full Stack Software Developer Portfolio</title>
     <meta name="description" content="Portfolio of Murugan S, a professional Full Stack Developer specializing in Java, Spring Boot, React, TypeScript, and AI integrations." />
   </head>

@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
-import { Home, User, Code, Briefcase, Mail, ChevronDown, Award, Compass, Heart } from 'lucide-react';
+import { Sun, Moon, Home, User, Code, Briefcase, Mail, ChevronDown, Award, Compass, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface NavbarProps {
@@ -12,6 +12,19 @@ interface NavbarProps {
 }
 
 export default function Navbar({ activeSection }: NavbarProps) {
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
+  const themeLabel = light ? 'Switch to dark mode' : 'Switch to light mode';
+
+  function toggleTheme() {
+    const next = light ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#03040c' : '#f5f7fc');
+    setLight(!light);
+    try {
+      localStorage.setItem('portfolio-theme', next);
+    } catch { /* Keep the selection for this page when storage is blocked. */ }
+  }
+
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -54,7 +67,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
     <>
       {/* Top Header Bar */}
       <header className="fixed top-0 left-0 w-full z-50 pointer-events-none">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-5 flex justify-between items-center relative w-full">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 md:px-12 py-5 flex justify-between items-center relative w-full">
           {/* Logo on the left (clickable & pointer-events-auto) */}
           <a
             href="#home"
@@ -62,7 +75,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
               e.preventDefault();
               handleLinkClick('#home');
             }}
-            className="pointer-events-auto font-logo italic font-bold text-3xl tracking-tighter text-white hover:opacity-80 transition-opacity select-none"
+            className="pointer-events-auto font-logo italic font-bold text-3xl tracking-tighter text-txt-primary hover:opacity-80 transition-opacity select-none"
           >
             MS
           </a>
@@ -70,25 +83,26 @@ export default function Navbar({ activeSection }: NavbarProps) {
           {/* Centered Pill Navigation (pointer-events-auto) */}
           <div className="absolute left-1/2 transform -translate-x-1/2 pointer-events-auto">
             <nav
-              className={`flex items-center gap-1 p-1 bg-zinc-950/60 border rounded-full transition-all duration-300 backdrop-blur-md ${
-                scrolled ? 'border-white/10 shadow-lg' : 'border-white/5'
+              className={`flex items-center gap-1 p-1 bg-bg-card/60 border rounded-full transition-all duration-300 backdrop-blur-md ${
+                scrolled ? 'border-border-hi shadow-lg' : 'border-border-soft'
               }`}
             >
               {/* Home */}
               <a
+                aria-label="Home"
                 href="#home"
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick('#home');
                 }}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
+                className={`flex items-center gap-1.5 px-2.5 min-[380px]:px-3.5 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
                   isHomeActive
-                    ? 'bg-white/10 text-white shadow-sm'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-border-hi text-txt-primary shadow-sm'
+                    : 'text-secondary hover:text-txt-primary hover:bg-border-soft'
                 }`}
               >
-                <Home size={13} className={isHomeActive ? 'text-white' : 'text-zinc-400'} />
-                <span className="hidden sm:inline">Home</span>
+                <Home size={13} className={isHomeActive ? 'text-txt-primary' : 'text-secondary'} />
+                <span className="hidden md:inline">Home</span>
               </a>
 
               {/* About with Dropdown */}
@@ -99,15 +113,16 @@ export default function Navbar({ activeSection }: NavbarProps) {
                 onMouseLeave={() => setDropdownOpen(false)}
               >
                 <button
+                  aria-label="About" aria-expanded={dropdownOpen}
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 min-[380px]:px-3.5 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-200 cursor-pointer ${
                     isAboutActive
-                      ? 'bg-white/10 text-white shadow-sm'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      ? 'bg-border-hi text-txt-primary shadow-sm'
+                      : 'text-secondary hover:text-txt-primary hover:bg-border-soft'
                   }`}
                 >
-                  <User size={13} className={isAboutActive ? 'text-white' : 'text-zinc-400'} />
-                  <span className="hidden sm:inline">About</span>
+                  <User size={13} className={isAboutActive ? 'text-txt-primary' : 'text-secondary'} />
+                  <span className="hidden md:inline">About</span>
                   <ChevronDown size={11} className={`transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
 
@@ -119,7 +134,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.95 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-44 bg-zinc-950/95 border border-white/10 rounded-xl p-1.5 shadow-2xl backdrop-blur-lg z-50"
+                      className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-44 bg-bg-card/95 border border-border-hi rounded-xl p-1.5 shadow-2xl backdrop-blur-lg z-50"
                     >
                       <a
                         href="#journey"
@@ -128,7 +143,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
                           handleLinkClick('#journey');
                         }}
                         className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                          activeSection === 'journey' ? 'bg-white/10 text-white' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                          activeSection === 'journey' ? 'bg-border-hi text-txt-primary' : 'text-secondary hover:text-txt-primary hover:bg-border-soft'
                         }`}
                       >
                         <Compass size={12} />
@@ -141,7 +156,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
                           handleLinkClick('#disciplines');
                         }}
                         className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                          activeSection === 'disciplines' ? 'bg-white/10 text-white' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                          activeSection === 'disciplines' ? 'bg-border-hi text-txt-primary' : 'text-secondary hover:text-txt-primary hover:bg-border-soft'
                         }`}
                       >
                         <Heart size={12} />
@@ -154,7 +169,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
                           handleLinkClick('#certifications');
                         }}
                         className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                          activeSection === 'certifications' ? 'bg-white/10 text-white' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                          activeSection === 'certifications' ? 'bg-border-hi text-txt-primary' : 'text-secondary hover:text-txt-primary hover:bg-border-soft'
                         }`}
                       >
                         <Award size={12} />
@@ -167,59 +182,64 @@ export default function Navbar({ activeSection }: NavbarProps) {
 
               {/* Skills */}
               <a
+                aria-label="Skills"
                 href="#skills"
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick('#skills');
                 }}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
+                className={`flex items-center gap-1.5 px-2.5 min-[380px]:px-3.5 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
                   isSkillsActive
-                    ? 'bg-white/10 text-white shadow-sm'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-border-hi text-txt-primary shadow-sm'
+                    : 'text-secondary hover:text-txt-primary hover:bg-border-soft'
                 }`}
               >
-                <Code size={13} className={isSkillsActive ? 'text-white' : 'text-zinc-400'} />
-                <span className="hidden sm:inline">Skills</span>
+                <Code size={13} className={isSkillsActive ? 'text-txt-primary' : 'text-secondary'} />
+                <span className="hidden md:inline">Skills</span>
               </a>
 
               {/* Work */}
               <a
+                aria-label="Work"
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick('#projects');
                 }}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
+                className={`flex items-center gap-1.5 px-2.5 min-[380px]:px-3.5 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
                   isWorkActive
-                    ? 'bg-white/10 text-white shadow-sm'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-border-hi text-txt-primary shadow-sm'
+                    : 'text-secondary hover:text-txt-primary hover:bg-border-soft'
                 }`}
               >
-                <Briefcase size={13} className={isWorkActive ? 'text-white' : 'text-zinc-400'} />
-                <span className="hidden sm:inline">Work</span>
+                <Briefcase size={13} className={isWorkActive ? 'text-txt-primary' : 'text-secondary'} />
+                <span className="hidden md:inline">Work</span>
               </a>
 
               {/* Contact */}
               <a
+                aria-label="Contact"
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick('#contact');
                 }}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
+                className={`flex items-center gap-1.5 px-2.5 min-[380px]:px-3.5 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
                   isContactActive
-                    ? 'bg-white/10 text-white shadow-sm'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-border-hi text-txt-primary shadow-sm'
+                    : 'text-secondary hover:text-txt-primary hover:bg-border-soft'
                 }`}
               >
-                <Mail size={13} className={isContactActive ? 'text-white' : 'text-zinc-400'} />
-                <span className="hidden sm:inline">Contact</span>
+                <Mail size={13} className={isContactActive ? 'text-txt-primary' : 'text-secondary'} />
+                <span className="hidden md:inline">Contact</span>
               </a>
             </nav>
           </div>
 
-          {/* Right Spacer to balance the layout */}
-          <div className="w-10 h-10 hidden md:block"></div>
+          <button type="button" onClick={toggleTheme} title={themeLabel} aria-label={themeLabel}
+            className="pointer-events-auto grid place-items-center size-9 sm:size-10 rounded-full bg-bg-card/90 border border-border-hi text-txt-primary hover:text-amber-accent cursor-pointer backdrop-blur-md shadow-sm">
+            {light ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
         </div>
       </header>
     </>

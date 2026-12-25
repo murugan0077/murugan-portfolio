@@ -12,31 +12,23 @@ import ChatPilot from './ChatPilot';
 import TerminalPopup from './TerminalPopup';
 import AIBotPopup from './AIBotPopup';
 
-export default function Hero() {
+export default function Hero({ intro = false }: { intro?: boolean }) {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [isAIBotOpen, setIsAIBotOpen] = useState(false);
 
   return (
     <section
       id="home"
-      className="relative min-h-screen bg-[#030303] flex flex-col justify-center items-center overflow-hidden py-24 select-none"
+      className="relative min-h-screen bg-bg-primary flex flex-col justify-center items-center overflow-hidden py-24 select-none"
     >
       <Galaxy />
+      {!intro && <>
 
       {/* Core Typography Layout Container */}
       <div className="max-w-6xl w-full lg:w-[92%] px-6 md:px-12 flex flex-col items-center justify-center relative z-10 text-center">
 
-        {/* Left Subtext (Desktop: Absolute on the left, Mobile: Centered at the top) */}
-        <div className="lg:absolute lg:left-0 lg:top-[45%] lg:-translate-y-1/2 lg:w-[13vw] xl:w-[12vw] lg:text-left max-w-xs mb-8 lg:mb-0 select-none">
-          <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.2em] leading-relaxed text-zinc-300 drop-shadow-md font-semibold uppercase">
-            MURUGAN S •
-            <br />
-            DEVELOPING MODERN,
-            <br />
-            SCALABLE WEB PLATFORMS WITH
-            <br />
-            PREMIUM LOGIC.
-          </p>
+        <div className="mb-8 lg:hidden">
+          <Introduction />
         </div>
 
         {/* Massive Center Titles with Social Icons */}
@@ -46,17 +38,17 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+            transition={{ duration: 0.4 }}
             className="flex items-center gap-3 sm:gap-5 md:gap-7"
           >
-            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-white tracking-tighter leading-none select-none">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-txt-primary tracking-tighter leading-none select-none">
               AI & WEB
             </h1>
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-white transition-all duration-300 transform hover:scale-110 hover:-rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
+              className="text-secondary hover:text-txt-primary transition-all duration-300 transform hover:scale-110 hover:-rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
               aria-label="GitHub profile"
             >
               <Github className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 stroke-[1]" />
@@ -67,19 +59,24 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
+            transition={{ duration: 0.4, delay: 0.06 }}
             className="flex items-center gap-3 sm:gap-5 md:gap-7"
           >
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-white transition-all duration-300 transform hover:scale-110 hover:rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
-              aria-label="LinkedIn profile"
-            >
-              <Linkedin className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 stroke-[1]" />
-            </a>
-            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-white tracking-tighter leading-none select-none">
+            <div className="relative flex shrink-0">
+              <div className="absolute bottom-full right-11 mb-3 hidden w-[108px] text-right lg:block xl:right-8 xl:w-[190px]">
+                <Introduction />
+              </div>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-secondary hover:text-txt-primary transition-all duration-300 transform hover:scale-110 hover:rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
+                aria-label="LinkedIn profile"
+              >
+                <Linkedin className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 stroke-[1]" />
+              </a>
+            </div>
+            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-txt-primary tracking-tighter leading-none select-none">
               SOFTWARE
             </h1>
           </motion.div>
@@ -88,17 +85,17 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 0.4, delay: 0.12 }}
             className="flex items-center gap-3 sm:gap-5 md:gap-7"
           >
-            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-white tracking-tighter leading-none select-none">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-8xl lg:text-[min(9.5vw,8rem)] text-txt-primary tracking-tighter leading-none select-none">
               DEVELOPER
             </h1>
             <a
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-white transition-all duration-300 transform hover:scale-110 hover:-rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
+              className="text-secondary hover:text-txt-primary transition-all duration-300 transform hover:scale-110 hover:-rotate-6 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] rounded-2xl p-1"
               aria-label="Instagram profile"
             >
               <Instagram className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 stroke-[1]" />
@@ -109,7 +106,7 @@ export default function Hero() {
 
         {/* Right Subtext (Desktop: Absolute on the right, Mobile: Centered at the bottom) */}
         <div className="lg:absolute lg:right-6 lg:bottom-[3%] lg:w-[16vw] lg:text-right max-w-xs mt-8 lg:mt-0 select-none">
-          <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] leading-relaxed text-zinc-300 drop-shadow-md font-semibold uppercase">
+          <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] leading-relaxed text-secondary drop-shadow-md font-semibold uppercase">
             CRAFTING ULTRA-FAST REACT
             <br />
             APPLICATIONS
@@ -124,14 +121,14 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
+          transition={{ duration: 0.3, delay: 0.15 }}
           className="mt-14"
         >
           <a
             href="/resume.pdf"
-            download="Murugan-S-Resume.pdf"
+            download="Resume.pdf"
             rel="noopener noreferrer"
-            className="group px-7 py-3 bg-[#0a0a0c] border border-orange-500/35 rounded-full text-xs font-mono tracking-widest text-zinc-200 hover:text-white hover:border-orange-500/80 transition-all duration-300 flex items-center gap-2 hover:shadow-[0_0_25px_rgba(249,115,22,0.3)]"
+            className="group px-7 py-3 bg-bg-card border border-orange-500/35 rounded-full text-xs font-mono tracking-widest text-txt-primary hover:text-txt-primary hover:border-orange-500/80 transition-all duration-300 flex items-center gap-2 hover:shadow-[0_0_25px_rgba(249,115,22,0.3)]"
           >
             <span>DOWNLOAD RESUME</span>
             <ArrowRight size={13} className="transition-transform group-hover:translate-x-1 duration-200" />
@@ -142,9 +139,9 @@ export default function Hero() {
 
       {/* Right Edge: Available for Opportunity vertical tag */}
       <div className="fixed right-6 top-1/2 transform -translate-y-1/2 z-40 hidden md:block">
-        <div className="flex flex-col items-center gap-4 bg-[#0a0a0c]/85 border border-white/5 backdrop-blur-md rounded-full px-3 py-6 shadow-xl select-none">
+        <div className="flex flex-col items-center gap-4 bg-bg-card/85 border border-border-soft backdrop-blur-md rounded-full px-3 py-6 shadow-xl select-none">
           <span
-            className="font-mono text-[8px] sm:text-[9px] tracking-[0.25em] text-zinc-400 font-semibold uppercase"
+            className="font-mono text-[8px] sm:text-[9px] tracking-[0.25em] text-secondary font-semibold uppercase"
             style={{ writingMode: 'vertical-rl' }}
           >
             AVAILABLE FOR OPPORTUNITY
@@ -160,7 +157,7 @@ export default function Hero() {
       <div className="absolute bottom-8 left-6 md:left-12 z-20">
         <button
           onClick={() => setIsTerminalOpen(true)}
-          className="w-11 h-11 rounded-full border border-white/5 hover:border-white/20 bg-[#0a0a0c]/80 backdrop-blur-md flex items-center justify-center text-zinc-400 hover:text-white transition-all duration-300 hover:shadow-lg cursor-pointer"
+          className="w-11 h-11 rounded-full border border-border-soft hover:border-border-hi bg-bg-card/80 backdrop-blur-md flex items-center justify-center text-secondary hover:text-txt-primary transition-all duration-300 hover:shadow-lg cursor-pointer"
           title="Explore Services"
         >
           <Terminal size={16} />
@@ -183,6 +180,18 @@ export default function Hero() {
       <TerminalPopup isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
       {/* AI Bot Popup */}
       <AIBotPopup isOpen={isAIBotOpen} onClose={() => setIsAIBotOpen(false)} />
+      </>}
     </section>
+  );
+}
+
+function Introduction() {
+  return (
+    <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.2em] lg:max-xl:text-[9px] lg:max-xl:tracking-[0.1em] leading-relaxed text-secondary drop-shadow-md font-semibold uppercase">
+      Murugan S •<br />
+      Developing modern,<br className="lg:max-xl:hidden" />{' '}
+      scalable web platforms<br className="hidden xl:block" /> with
+      <br className="lg:hidden" /> premium logic.
+    </p>
   );
 }

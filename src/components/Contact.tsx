@@ -64,22 +64,22 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-8 bg-[#030303] relative overflow-hidden border-t border-zinc-900 flex flex-col items-center">
+    <section id="contact" className="py-8 bg-bg-primary relative overflow-hidden border-t border-border-soft flex flex-col items-center">
 
       {/* "<- Back" Button in the Top Left */}
       {/* <button 
         onClick={handleBack}
-        className="absolute top-10 left-6 md:left-12 flex items-center gap-2 px-4 py-2 border border-white/5 bg-[#0a0a0c]/85 hover:bg-zinc-900 rounded-full text-xs font-mono tracking-wider text-zinc-300 hover:text-white transition-all cursor-pointer z-30 shadow-md"
+        className="absolute top-10 left-6 md:left-12 flex items-center gap-2 px-4 py-2 border border-border-soft bg-bg-card/85 hover:bg-bg-card rounded-full text-xs font-mono tracking-wider text-secondary hover:text-txt-primary transition-all cursor-pointer z-30 shadow-md"
       >
         &larr; Back
       </button> */}
 
       {/* Massive Scrolling Text Ticker in the Background */}
       <div className=" top-[8%] left-0 w-full pointer-events-none z-0 opacity-95 overflow-hidden flex flex-col gap-4 select-none">
-        <div className="animate-marquee-left flex whitespace-nowrap text-zinc-800 text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter">
+        <div className="animate-marquee-left flex whitespace-nowrap text-border-hi text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter">
           <span>LET'S BUILD SOMETHING • AVAILABLE FOR OPPORTUNITY • LET'S BUILD SOMETHING • AVAILABLE FOR OPPORTUNITY •&nbsp;</span>
         </div>
-        <div className="animate-marquee-right flex whitespace-nowrap text-zinc-800 text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter">
+        <div className="animate-marquee-right flex whitespace-nowrap text-border-hi text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter">
           <span>CLEAN CODE & INTELLIGENCE • CRAFTING SOLUTIONS • CLEAN CODE & INTELLIGENCE • CRAFTING SOLUTIONS •&nbsp;</span>
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function Contact() {
             {/* Profile Avatar Frame */}
             <div className="relative w-28 h-28 mx-auto mt-6 rounded-full border-2 border-emerald-500 p-1.5 shadow-md">
               <img
-                src="/developer_avatar.png"
+                src="/developer_avatar.png" loading="lazy" decoding="async"
                 className="w-full h-full object-cover rounded-full"
                 alt="Murugan S"
               />
@@ -186,10 +186,10 @@ export default function Contact() {
         {/* RIGHT COLUMN: Modern Clean Contact Form */}
         <div className="lg:col-span-7 flex flex-col">
           <div className="mb-8 select-none">
-            <h2 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-none uppercase">
+            <h2 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl text-txt-primary tracking-tight leading-none uppercase">
               LET'S TALK
             </h2>
-            <p className="font-sans text-sm text-zinc-400 mt-2">
+            <p className="font-sans text-sm text-secondary mt-2">
               Have an Idea? Let's build something extraordinary together.
             </p>
           </div>
@@ -197,7 +197,7 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="space-y-7">
             {/* Name */}
             <div className="flex flex-col space-y-1.5">
-              <label htmlFor="name" className="font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500 font-bold">
+              <label htmlFor="name" className="font-mono text-[9px] uppercase tracking-[0.25em] text-txt-muted font-bold">
                 YOUR NAME
               </label>
               <input
@@ -209,14 +209,14 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 disabled={isSubmitting}
-                className="border-b border-zinc-800 bg-transparent text-white px-0 py-3 focus:border-emerald-500 focus:outline-none transition-colors w-full font-sans text-sm placeholder:text-zinc-700 disabled:opacity-50"
+                className="border-b border-border-hi bg-transparent text-txt-primary px-0 py-3 focus:border-emerald-500 focus:outline-none transition-colors w-full font-sans text-sm placeholder:text-txt-muted disabled:opacity-50"
                 placeholder="ENTER NAME"
               />
             </div>
 
             {/* Email */}
             <div className="flex flex-col space-y-1.5">
-              <label htmlFor="email" className="font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500 font-bold">
+              <label htmlFor="email" className="font-mono text-[9px] uppercase tracking-[0.25em] text-txt-muted font-bold">
                 YOUR EMAIL
               </label>
               <input
@@ -228,14 +228,14 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 disabled={isSubmitting}
-                className="border-b border-zinc-800 bg-transparent text-white px-0 py-3 focus:border-emerald-500 focus:outline-none transition-colors w-full font-sans text-sm placeholder:text-zinc-700 disabled:opacity-50"
+                className="border-b border-border-hi bg-transparent text-txt-primary px-0 py-3 focus:border-emerald-500 focus:outline-none transition-colors w-full font-sans text-sm placeholder:text-txt-muted disabled:opacity-50"
                 placeholder="ENTER EMAIL ADDRESS"
               />
             </div>
 
             {/* Subject */}
             <div className="flex flex-col space-y-1.5">
-              <label htmlFor="subject" className="font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500 font-bold">
+              <label htmlFor="subject" className="font-mono text-[9px] uppercase tracking-[0.25em] text-txt-muted font-bold">
                 SUBJECT
               </label>
               <input
@@ -246,14 +246,14 @@ export default function Contact() {
                 value={formData.subject}
                 onChange={handleChange}
                 disabled={isSubmitting}
-                className="border-b border-zinc-800 bg-transparent text-white px-0 py-3 focus:border-emerald-500 focus:outline-none transition-colors w-full font-sans text-sm placeholder:text-zinc-700 disabled:opacity-50"
+                className="border-b border-border-hi bg-transparent text-txt-primary px-0 py-3 focus:border-emerald-500 focus:outline-none transition-colors w-full font-sans text-sm placeholder:text-txt-muted disabled:opacity-50"
                 placeholder="ENTER TOPIC OR PROJECT TYPE"
               />
             </div>
 
             {/* Message */}
             <div className="flex flex-col space-y-1.5">
-              <label htmlFor="message" className="font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500 font-bold">
+              <label htmlFor="message" className="font-mono text-[9px] uppercase tracking-[0.25em] text-txt-muted font-bold">
                 TELL ME ABOUT YOUR PROJECT...
               </label>
               <textarea
@@ -265,30 +265,30 @@ export default function Contact() {
                 required
                 rows={3}
                 disabled={isSubmitting}
-                className="border-b border-zinc-800 bg-transparent text-white px-0 py-3 focus:border-emerald-500 focus:outline-none transition-colors w-full font-sans text-sm placeholder:text-zinc-700 disabled:opacity-50 resize-none"
+                className="border-b border-border-hi bg-transparent text-txt-primary px-0 py-3 focus:border-emerald-500 focus:outline-none transition-colors w-full font-sans text-sm placeholder:text-txt-muted disabled:opacity-50 resize-none"
                 placeholder="WRITE YOUR ENQUIRY HERE..."
               />
             </div>
 
-            {/* {error && <p role="alert" className="text-sm text-amber-300">{error}</p>}
-            <a className="block text-sm text-emerald-400 underline underline-offset-4"
+            {/* {error && <p role="alert" className="text-sm text-amber-accent">{error}</p>}
+            <a className="block text-sm text-green-accent underline underline-offset-4"
               href={`mailto:${personalInfo.email}?${draft}`}>
               Open this draft in your email app
             </a> */}
 
             {/* Bottom Actions Row */}
-            <div className="pt-6 flex flex-wrap items-center justify-between gap-6 border-t border-zinc-900 select-none">
+            <div className="pt-6 flex flex-wrap items-center justify-between gap-6 border-t border-border-soft select-none">
 
               {/* Ready to send / Submit trigger */}
               <div className="flex items-center gap-6">
                 <div className="flex flex-col">
-                  <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-txt-muted font-semibold">
                     READY TO SEND
                   </span>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="font-heading font-black text-2xl sm:text-3xl text-white hover:text-emerald-400 tracking-tight transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="font-heading font-black text-2xl sm:text-3xl text-txt-primary hover:text-green-accent tracking-tight transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}
                   </button>
@@ -298,7 +298,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-12 h-12 rounded-full bg-white text-black hover:bg-emerald-400 hover:text-black flex items-center justify-center transition-all duration-300 shadow-lg cursor-pointer disabled:opacity-50 transform hover:scale-105"
+                  className="w-12 h-12 rounded-full bg-txt-primary text-bg-primary hover:bg-emerald-400 hover:text-black flex items-center justify-center transition-all duration-300 shadow-lg cursor-pointer disabled:opacity-50 transform hover:scale-105"
                   aria-label="Submit message"
                 >
                   {isSubmitting ? (
@@ -313,7 +313,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={handleBack}
-                className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 flex items-center justify-center transition-all duration-300 shadow-md cursor-pointer transform hover:scale-105"
+                className="w-12 h-12 rounded-full bg-bg-card border border-border-hi text-secondary hover:text-txt-primary hover:border-secondary flex items-center justify-center transition-all duration-300 shadow-md cursor-pointer transform hover:scale-105"
                 title="Back to Top"
               >
                 <ArrowUp size={18} />
@@ -326,8 +326,8 @@ export default function Contact() {
       </div>
 
       {/* Infinite Horizontal Social Handles Marquee */}
-      <div className="w-full overflow-hidden border-t border-b border-zinc-900/50 py-6 bg-zinc-950/20 my-16 select-none">
-        <div className="animate-marquee-left flex items-center gap-12 whitespace-nowrap text-zinc-800 text-xl sm:text-2xl font-black uppercase tracking-widest">
+      <div className="w-full overflow-hidden border-t border-b border-border-soft/50 py-6 bg-bg-card/20 my-16 select-none">
+        <div className="animate-marquee-left flex items-center gap-12 whitespace-nowrap text-border-hi text-xl sm:text-2xl font-black uppercase tracking-widest">
           <span>in LINKEDIN • @ INSTAGRAM • ✉ EMAIL • ☏ PHONE • ⚡ DISCORD • github GITHUB •&nbsp;</span>
           <span>in LINKEDIN • @ INSTAGRAM • ✉ EMAIL • ☏ PHONE • ⚡ DISCORD • github GITHUB •&nbsp;</span>
           <span>in LINKEDIN • @ INSTAGRAM • ✉ EMAIL • ☏ PHONE • ⚡ DISCORD • github GITHUB •&nbsp;</span>
@@ -336,23 +336,23 @@ export default function Contact() {
 
       {/* Footer Pill Container */}
       <div className="max-w-4xl w-full px-6 relative z-10 flex flex-col items-center">
-        <div className="w-full bg-[#08080a]/90 border border-white/5 backdrop-blur-md rounded-[2rem] p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6 shadow-2xl relative select-none">
+        <div className="w-full bg-bg-card/90 border border-border-soft backdrop-blur-md rounded-[2rem] p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6 shadow-2xl relative select-none">
 
           {/* Left info block */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-1">
             <div className="flex items-center gap-2">
-              <span className="font-logo italic font-black text-base tracking-tight text-white">
+              <span className="font-logo italic font-black text-base tracking-tight text-txt-primary">
                 Murugan S
               </span>
               <div className="flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
                 <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-mono text-[7px] font-bold text-emerald-400 tracking-wider">Active Status</span>
+                <span className="font-mono text-[7px] font-bold text-green-accent tracking-wider">Active Status</span>
               </div>
             </div>
-            <p className="font-sans text-[10px] text-zinc-500 font-semibold mt-1">
+            <p className="font-sans text-[10px] text-txt-muted font-semibold mt-1">
               © 2026 • Made with ❤️ by Murugan S
             </p>
-            <p className="font-mono text-[8px] text-zinc-600 tracking-wider uppercase">
+            <p className="font-mono text-[8px] text-txt-muted tracking-wider uppercase">
               I Love You 3000
             </p>
           </div>
@@ -364,7 +364,7 @@ export default function Contact() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800/80 text-zinc-400 hover:text-white hover:border-zinc-700 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-bg-card border border-border-hi/80 text-secondary hover:text-txt-primary hover:border-secondary flex items-center justify-center transition-colors"
                 aria-label="GitHub"
               >
                 <Github size={13} />
@@ -373,7 +373,7 @@ export default function Contact() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800/80 text-zinc-400 hover:text-white hover:border-zinc-700 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-bg-card border border-border-hi/80 text-secondary hover:text-txt-primary hover:border-secondary flex items-center justify-center transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={13} />
@@ -382,14 +382,14 @@ export default function Contact() {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800/80 text-zinc-400 hover:text-white hover:border-zinc-700 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-bg-card border border-border-hi/80 text-secondary hover:text-txt-primary hover:border-secondary flex items-center justify-center transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram size={13} />
               </a>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800/80 text-zinc-400 hover:text-white hover:border-zinc-700 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-bg-card border border-border-hi/80 text-secondary hover:text-txt-primary hover:border-secondary flex items-center justify-center transition-colors"
                 aria-label="Email"
               >
                 <Mail size={13} />
@@ -398,14 +398,14 @@ export default function Contact() {
 
             <button
               onClick={handleBack}
-              className="text-[10px] font-mono tracking-widest text-zinc-500 hover:text-zinc-200 transition-colors uppercase cursor-pointer"
+              className="text-[10px] font-mono tracking-widest text-txt-muted hover:text-txt-primary transition-colors uppercase cursor-pointer"
             >
               Back to Top &uarr;
             </button>
           </div>
 
           {/* Centered micro-location pill at the bottom edge */}
-          <div className="absolute bottom-[-10px] left-1/2 transform -translate-x-1/2 bg-[#0d0d11] border border-zinc-800 rounded-full px-4 py-1 text-[8px] font-mono text-zinc-500 tracking-wider shadow-md">
+          <div className="absolute bottom-[-10px] left-1/2 transform -translate-x-1/2 bg-bg-card border border-border-hi rounded-full px-4 py-1 text-[8px] font-mono text-txt-muted tracking-wider shadow-md">
             Srivilliputtur, Tamil Nadu, India
           </div>
 
@@ -420,14 +420,14 @@ export default function Contact() {
             initial={{ opacity: 0, y: 50, x: 50 }}
             animate={{ opacity: 1, y: 0, x: 0 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 max-w-sm bg-zinc-900 border border-emerald-500/20 rounded-xl p-4 shadow-2xl backdrop-blur-md flex items-center space-x-3 select-none"
+            className="fixed bottom-6 right-6 z-50 max-w-sm bg-bg-card border border-emerald-500/20 rounded-xl p-4 shadow-2xl backdrop-blur-md flex items-center space-x-3 select-none"
           >
-            <div className="p-2 bg-emerald-500/10 rounded-lg text-emerald-400">
+            <div className="p-2 bg-emerald-500/10 rounded-lg text-green-accent">
               <CheckCircle2 size={18} />
             </div>
             <div className="flex-1 text-xs">
-              <p className="font-mono font-bold text-white uppercase tracking-wider">MESSAGE ACCEPTED</p>
-              <p className="font-sans text-zinc-400 mt-0.5">Thank you. Your message is queued for delivery.</p>
+              <p className="font-mono font-bold text-txt-primary uppercase tracking-wider">MESSAGE ACCEPTED</p>
+              <p className="font-sans text-secondary mt-0.5">Thank you. Your message is queued for delivery.</p>
             </div>
           </motion.div>
         )}

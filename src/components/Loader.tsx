@@ -16,13 +16,18 @@ export default function Loader({ onComplete }: LoaderProps) {
   useEffect(() => {
     document.body.classList.add('loading');
 
-    // We want the text to reveal letter by letter, then stay for a moment, then zoom out.
+    try {
+      sessionStorage.setItem('intro-seen', '1');
+    } catch {
+      // Storage may be disabled by the browser.
+    }
     const timer = setTimeout(() => {
       setIsVisible(false);
-    }, 2800);
+    }, 650);
 
     return () => {
       clearTimeout(timer);
+      document.body.classList.remove('loading');
     };
   }, []);
 
@@ -38,27 +43,23 @@ export default function Loader({ onComplete }: LoaderProps) {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.2,
+        staggerChildren: 0.035,
+        delayChildren: 0,
       },
     },
   };
 
   const letterVariants: Variants = {
-    hidden: { opacity: 0, filter: 'blur(10px)', y: 10 },
+    hidden: { opacity: 0, y: 10 },
     visible: {
       opacity: 1,
-      filter: 'blur(0px)',
       y: 0,
-      transition: { duration: 0.5, ease: 'easeOut' },
+      transition: { duration: 0.18, ease: 'easeOut' },
     },
   };
 
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap');
-      `}</style>
       <AnimatePresence onExitComplete={handleExitComplete}>
         {isVisible && (
           <motion.div
@@ -67,9 +68,9 @@ export default function Loader({ onComplete }: LoaderProps) {
             exit={{
               opacity: 0,
               scale: 0.85,
-              transition: { duration: 0.8, ease: 'easeInOut' }
+              transition: { duration: 0.2, ease: 'easeInOut' }
             }}
-            className="fixed inset-0 z-[9999] bg-bg-primary flex items-center justify-center select-none"
+            className="fixed inset-0 z-[9999] bg-black/40 flex items-center justify-center select-none"
           >
             <div className="relative flex flex-col items-center">
               <motion.div
@@ -90,7 +91,7 @@ export default function Loader({ onComplete }: LoaderProps) {
               <motion.div
                 initial={{ scaleX: 0, opacity: 0 }}
                 animate={{ scaleX: 1, opacity: 1 }}
-                transition={{ delay: 1.4, duration: 0.8, ease: "easeOut" }}
+                transition={{ delay: 0.32, duration: 0.2, ease: "easeOut" }}
                 className="absolute -bottom-2 md:-bottom-4 left-0 w-full h-[2px] md:h-[3px] bg-gradient-to-r from-transparent via-white to-transparent origin-left rounded-[50%]"
                 style={{ boxShadow: "0 0 10px rgba(255,255,255,0.3)" }}
               />
