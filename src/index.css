@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Outfit:wght@800;900&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap');
 @import "tailwindcss";
+@import "./components/ChatPilot.css";
+@import "./components/Galaxy.css";
 
 @theme {
   --font-sans: "Nunito", "Inter", ui-sans-serif, sans-serif;
@@ -22,7 +23,9 @@
   --color-border-hi: rgba(255, 255, 255, 0.15);
   
   --color-txt-primary: #f1f5f9;
-  --color-txt-muted: #64748b;
+  --color-secondary: #b6bac6;
+  --color-link: #78baff;
+  --color-txt-muted: #939eb2;
   --color-txt-dim: #334155;
   
   --shadow-glow-green: 0 0 30px rgba(74, 222, 128, 0.15);
@@ -47,10 +50,10 @@
   height: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #06060a;
+  background: var(--color-bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #4ade80;
+  background: var(--color-green-accent);
   border-radius: 2px;
 }
 
@@ -94,3 +97,35 @@ body.loading {
   animation-play-state: paused;
 }
 
+:root { color-scheme: dark }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg-primary: #f5f7fc;
+  --color-bg-card: #fff;
+  --color-bg-hover: #edf0f9;
+  --color-txt-primary: #172239;
+  --color-secondary: #3d4b63;
+  --color-txt-muted: #526078;
+  --color-txt-dim: #586783;
+  --color-border-soft: #1423461a;
+  --color-border-hi: #14234633;
+  --color-link: #175eb5;
+  --color-green-accent: #087044;
+  --color-purple-accent: #6740ae;
+  --color-amber-accent: #914900;
+  --shadow-card: 0 6px 24px #1a325416;
+}
+[data-theme="light"] .galaxy {
+  background: radial-gradient(ellipse at 75% 20%, #e7dcff, transparent 48%),
+    linear-gradient(145deg, #ffe6ce, #f7faff 40%, #d2e6ff 74%, #f6f5ff);
+}
+[data-theme="light"] .galaxy::after {
+  background: radial-gradient(ellipse, #ffffffbe, #ffffff47 51%, transparent 73%);
+}
+[data-theme="light"] .starfield { filter:brightness(.36) saturate(2) }
+[data-theme="light"] #loader { background:#ffffff66; color:var(--color-txt-primary) }
+[data-theme="light"] #loader .text-white { color:inherit }
+[data-theme="light"] .text-outline { -webkit-text-stroke-color:#59688890 }
+[data-theme="light"] .text-outline-green { -webkit-text-stroke-color:#087044aa }
+[data-theme="light"] #home .drop-shadow-md { filter:none }
+:focus-visible { outline:2px solid var(--color-link); outline-offset:3px }

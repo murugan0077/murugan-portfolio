@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+
 import Disciplines from './components/Disciplines';
 import Certifications from './components/Certifications';
 import Journey from './components/Journey';
@@ -18,7 +19,15 @@ import Contact from './components/Contact';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    if (window.location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    try {
+      return !sessionStorage.getItem('intro-seen');
+    } catch {
+      return false;
+    }
+  });
+
 
   useEffect(() => {
     if (loading) return;
@@ -53,17 +62,12 @@ export default function App() {
   }, [loading]);
 
   return (
-    <>
-      {loading ? (
-        <Loader onComplete={() => setLoading(false)} />
-      ) : (
-        <div className="bg-bg-primary min-h-screen text-txt-primary font-sans antialiased selection:bg-green-accent selection:text-bg-primary">
-          {/* Top navigation */}
-          <Navbar activeSection={activeSection} />
-
-          {/* Core content sections */}
-          <main>
-            <Hero />
+    <div className="bg-bg-primary min-h-screen text-txt-primary font-sans antialiased selection:bg-green-accent selection:text-bg-primary">
+      {loading ? <Loader onComplete={() => setLoading(false)} /> : <Navbar activeSection={activeSection} />}
+      <main inert={loading}>
+        <Hero intro={loading} />
+        {!loading && (
+          <>
             <Disciplines />
             <Certifications />
             <Journey />
@@ -72,9 +76,9 @@ export default function App() {
             <MarqueeTicker />
             <Projects />
             <Contact />
-          </main>
-        </div>
-      )}
-    </>
+          </>
+        )}
+      </main>
+    </div>
   );
 }

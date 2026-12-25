@@ -1,0 +1,51 @@
+.pilot-space {
+  position:absolute;
+  inset:0;
+  z-index:21;
+  pointer-events:none;
+  container-type:size;
+}
+.pilot-launcher {
+  position:absolute;
+  bottom:2rem;
+  right:1.5rem;
+  pointer-events:auto;
+  border:1px solid #ffca6499;
+  box-shadow:0 0 22px #ff5c2355;
+  color:#ffe3a3;
+  background:#300e17;
+}
+@media(min-width:768px){.pilot-launcher{right:3rem}}
+.chat-pilot {
+  width:clamp(43px,4.8vw,66px);
+  position:absolute;
+  bottom:calc(100% - 3px);
+  left:50%;
+  margin-left:calc(clamp(43px,4.8vw,66px) / -2);
+  overflow:visible;
+  transform-origin:50% 100%;
+  filter:drop-shadow(0 0 7px #ff793b66);
+}
+.jets {opacity:0}
+.pilot-launcher:hover {background:#64172a}
+@media(prefers-reduced-motion:no-preference){
+  .chat-pilot {animation:pilot-flight 5s .35s both}
+  .jets {animation:pilot-burn 5s .35s both}
+  .pilot-eyes {animation:pilot-blink 4s 6s infinite; transform-origin:30px 20px}
+  @keyframes pilot-flight {
+    0% {transform:translate(-103cqw,-42cqh) rotate(56deg) scale(.65); animation-timing-function:ease-out}
+    28% {transform:translate(-66cqw,-71cqh) rotate(86deg) scale(.8); animation-timing-function:ease-in-out}
+    58% {transform:translate(-25cqw,-63cqh) rotate(112deg) scale(1.1); animation-timing-function:ease-in-out}
+    81% {transform:translate(-1cqw,-12cqh) rotate(14deg); animation-timing-function:ease-out}
+    88% {transform:translateY(-13cqh) rotate(-7deg); animation-timing-function:ease-in}
+    96% {transform:scale(1.08,.83)}
+    100% {transform:none}
+  }
+  @keyframes pilot-burn {
+    0%,74%,86% {opacity:1}
+    78%,91% {opacity:.55}
+    96%,100% {opacity:0}
+  }
+  @keyframes pilot-blink {0%,94%,100%{transform:scaleY(1)} 97%{transform:scaleY(.08)}}
+}
+.pilot-light {filter:drop-shadow(0 0 2px #46deff)}
