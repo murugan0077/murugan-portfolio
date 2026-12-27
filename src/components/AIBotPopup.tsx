@@ -135,7 +135,7 @@ export default function AIBotPopup({ isOpen, onClose, pilot }: AIBotPopupProps) 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="absolute bottom-24 right-6 md:right-12 w-[calc(100vw-48px)] sm:w-[400px] h-[550px] max-h-[calc(100vh-170px)] font-sans"
+            className="absolute bottom-24 right-6 md:right-24 w-[calc(100vw-48px)] sm:w-[400px] h-[550px] max-h-[calc(100vh-170px)] font-sans"
             onClick={(e) => e.stopPropagation()}
           >
             {pilot}

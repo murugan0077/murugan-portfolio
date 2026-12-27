@@ -15,7 +15,7 @@
   color:#ffe3a3;
   background:#300e17;
 }
-@media(min-width:768px){.pilot-launcher{right:3rem}}
+@media(min-width:768px){.pilot-launcher{right:6rem}}
 .pilot-dock {
   position:absolute;
   bottom:calc(100% - 3px);
