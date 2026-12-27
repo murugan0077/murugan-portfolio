@@ -5,6 +5,7 @@ import { Bot, X, User, Send, Sparkles } from 'lucide-react';
 interface AIBotPopupProps {
   isOpen: boolean;
   onClose: () => void;
+  pilot?: React.ReactNode;
 }
 
 type Message = {
@@ -21,7 +22,7 @@ const ALL_SUGGESTIONS = [
   "What are your rates?"
 ];
 
-export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
+export default function AIBotPopup({ isOpen, onClose, pilot }: AIBotPopupProps) {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -134,9 +135,11 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="absolute bottom-24 right-6 md:right-12 w-[calc(100vw-48px)] sm:w-[400px] bg-bg-card border border-border-hi rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[550px] max-h-[75vh] font-sans"
+            className="absolute bottom-24 right-6 md:right-12 w-[calc(100vw-48px)] sm:w-[400px] h-[550px] max-h-[calc(100vh-170px)] font-sans"
             onClick={(e) => e.stopPropagation()}
           >
+            {pilot}
+            <div className="w-full h-full bg-bg-card border border-border-hi rounded-2xl shadow-2xl overflow-hidden flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between p-4 bg-border-soft border-b border-border-soft">
               <div className="flex items-center gap-3">
@@ -231,6 +234,7 @@ export default function AIBotPopup({ isOpen, onClose }: AIBotPopupProps) {
                   <Send size={14} />
                 </button>
               </form>
+            </div>
             </div>
           </motion.div>
         </div>

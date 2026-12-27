@@ -16,21 +16,30 @@
   background:#300e17;
 }
 @media(min-width:768px){.pilot-launcher{right:3rem}}
-.chat-pilot {
-  width:clamp(43px,4.8vw,66px);
+.pilot-dock {
   position:absolute;
   bottom:calc(100% - 3px);
   left:50%;
   margin-left:calc(clamp(43px,4.8vw,66px) / -2);
+  pointer-events:none;
+  z-index:10;
+}
+.chat-pilot {
+  display:block;
+  width:clamp(43px,4.8vw,66px);
   overflow:visible;
   transform-origin:50% 100%;
   filter:drop-shadow(0 0 7px #ff793b66);
 }
-.jets {opacity:0}
+.jets {
+  opacity:0;
+  transition:opacity .2s ease;
+}
+.pilot-flying .jets {opacity:1}
 .pilot-launcher:hover {background:#64172a}
 @media(prefers-reduced-motion:no-preference){
-  .chat-pilot {animation:pilot-flight 5s .35s both}
-  .jets {animation:pilot-burn 5s .35s both}
+  .pilot-intro {animation:pilot-flight 5s .35s both}
+  .pilot-intro .jets {animation:pilot-burn 5s .35s both}
   .pilot-eyes {animation:pilot-blink 4s 6s infinite; transform-origin:30px 20px}
   @keyframes pilot-flight {
     0% {transform:translate(-103cqw,-42cqh) rotate(56deg) scale(.65); animation-timing-function:ease-out}

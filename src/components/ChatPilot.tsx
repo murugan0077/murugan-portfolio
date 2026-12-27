@@ -1,11 +1,18 @@
 import { useId } from 'react';
 
-export default function ChatPilot() {
+export default function ChatPilot({
+  intro = true,
+  flying = false,
+}: {
+  intro?: boolean;
+  flying?: boolean;
+}) {
   const id = useId();
   const red = `url(#${id}-red)`;
   const gold = `url(#${id}-gold)`;
+  const className = `chat-pilot${intro ? ' pilot-intro' : ''}${flying ? ' pilot-flying' : ''}`;
   return (
-    <svg className="chat-pilot" viewBox="0 0 60 72" aria-hidden="true">
+    <svg className={className} viewBox="0 0 60 72" aria-hidden="true">
       <defs>
         <linearGradient id={id+'-red'} x2=".35" y2="1">
           <stop stopColor="#ff8371"/><stop offset=".25" stopColor="#ee2533"/>

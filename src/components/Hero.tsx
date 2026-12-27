@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Github, Linkedin, Instagram, MessageSquare, Terminal, ArrowRight } from 'lucide-react';
 import { personalInfo } from '../data';
@@ -15,6 +15,23 @@ import AIBotPopup from './AIBotPopup';
 export default function Hero({ intro = false }: { intro?: boolean }) {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [isAIBotOpen, setIsAIBotOpen] = useState(false);
+  const [hasOpenedChat, setHasOpenedChat] = useState(false);
+  const [isPilotFlying, setIsPilotFlying] = useState(false);
+  const flightTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (flightTimerRef.current !== null) window.clearTimeout(flightTimerRef.current);
+    };
+  }, []);
+
+  const setChatOpen = (open: boolean) => {
+    setIsAIBotOpen(open);
+    if (open) setHasOpenedChat(true);
+    setIsPilotFlying(true);
+    if (flightTimerRef.current !== null) window.clearTimeout(flightTimerRef.current);
+    flightTimerRef.current = window.setTimeout(() => setIsPilotFlying(false), 700);
+  };
 
   return (
     <section
@@ -166,12 +183,20 @@ export default function Hero({ intro = false }: { intro?: boolean }) {
 
       <div className="pilot-space">
         <button
-          onClick={() => setIsAIBotOpen(true)}
+          onClick={() => setChatOpen(true)}
           className="pilot-launcher w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
           title="Chat with AI Assistant"
           aria-label="Chat with AI Assistant"
         >
-          <ChatPilot />
+          {!isAIBotOpen && (
+            <motion.div
+              layoutId="ironman-pilot"
+              className="pilot-dock"
+              transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+            >
+              <ChatPilot intro={!hasOpenedChat} flying={isPilotFlying} />
+            </motion.div>
+          )}
           <MessageSquare size={18} />
         </button>
       </div>
@@ -179,7 +204,21 @@ export default function Hero({ intro = false }: { intro?: boolean }) {
       {/* Sandbox Terminal Popup */}
       <TerminalPopup isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
       {/* AI Bot Popup */}
-      <AIBotPopup isOpen={isAIBotOpen} onClose={() => setIsAIBotOpen(false)} />
+      <AIBotPopup
+        isOpen={isAIBotOpen}
+        onClose={() => setChatOpen(false)}
+        pilot={
+          isAIBotOpen ? (
+            <motion.div
+              layoutId="ironman-pilot"
+              className="pilot-dock"
+              transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+            >
+              <ChatPilot intro={false} flying={isPilotFlying} />
+            </motion.div>
+          ) : null
+        }
+      />
       </>}
     </section>
   );
