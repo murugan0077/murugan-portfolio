@@ -8,6 +8,9 @@ import { Briefcase, GraduationCap, Calendar, Check } from 'lucide-react';
 import { experience, education, calculateExperience, calculateDetailedExperience } from '../data';
 
 export default function ExperienceEducation() {
+  const totalExperience = calculateExperience();
+  const detailedExperience = calculateDetailedExperience();
+
   return (
     <section id="experience" className="py-24 bg-bg-primary relative overflow-hidden border-t border-border-soft">
       {/* Background visual details */}
@@ -52,10 +55,10 @@ export default function ExperienceEducation() {
                 </div>
               </div>
               <div
-                title={calculateDetailedExperience()}
+                title={detailedExperience}
                 className="font-mono text-[10px] text-green-accent bg-green-dim border border-green-accent/20 px-2.5 py-1 rounded-full uppercase tracking-wider select-none font-bold cursor-default"
               >
-                {calculateExperience()}
+                {totalExperience}
               </div>
             </div>
 
@@ -67,6 +70,8 @@ export default function ExperienceEducation() {
                   <div className="flex items-center space-x-2 text-xs font-mono text-txt-muted">
                     <Calendar size={12} className="text-green-accent" />
                     <span>{experience.period}</span>
+                    <span className="text-txt-muted/50">·</span>
+                    <span className="text-green-accent font-semibold">{detailedExperience}</span>
                   </div>
                   <span className="text-[10px] bg-green-accent text-bg-primary font-mono font-bold px-2 py-0.5 rounded uppercase tracking-wider">
                     CURRENT

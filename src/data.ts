@@ -17,33 +17,31 @@ import {
  * Professional Career Start Date
  * Joined Pranion Technology: April 2024
  */
-export const careerStartDate = new Date('2024-04-08');
+export const careerStartDate = new Date(2024, 3, 8);
 
-/**
- * Automatically calculates professional experience dynamically from careerStartDate.
- * Example: "2.4+ Years"
- */
-export function calculateExperience(startDate: Date = careerStartDate): string {
-  const now = new Date();
+function getTotalMonths(startDate: Date, now: Date = new Date()): number {
   let totalMonths = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
   if (now.getDate() < startDate.getDate()) {
     totalMonths--;
   }
-  totalMonths = Math.max(0, totalMonths);
-  const years = (totalMonths / 12).toFixed(1);
+  return Math.max(0, totalMonths);
+}
+
+/**
+ * Automatically calculates professional experience dynamically from careerStartDate.
+ * Example: "2.6+ Years" (floored to 1 decimal place so "+" is accurate)
+ */
+export function calculateExperience(startDate: Date = careerStartDate): string {
+  const totalMonths = getTotalMonths(startDate);
+  const years = (Math.floor((totalMonths / 12) * 10) / 10).toFixed(1);
   return `${years}+ Years`;
 }
 
 /**
- * Returns a human-friendly detailed duration, e.g. "2 Yrs, 5 Mos"
+ * Returns a human-friendly detailed duration, e.g. "2 Yrs, 8 Mos"
  */
 export function calculateDetailedExperience(startDate: Date = careerStartDate): string {
-  const now = new Date();
-  let totalMonths = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
-  if (now.getDate() < startDate.getDate()) {
-    totalMonths--;
-  }
-  totalMonths = Math.max(0, totalMonths);
+  const totalMonths = getTotalMonths(startDate);
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
   if (years === 0) return `${months} Month${months !== 1 ? 's' : ''}`;
